@@ -17,6 +17,8 @@ int game3d()
   bool debug = false; // boolean indicating whether to show debug info
   int simpleX;        // X coordinate of player, adjusted by MAZE_SCALE to match input file grid
   int simpleZ;        // Z coordinate of player, adjusted by MAZE_SCALE to match input file grid
+	float previousX;    // X coordinate of the player on the previous loop
+	float previousZ;    // Z coordinate of the player on the previous loop
 
   Camera camera = {0};
   camera.position = (Vector3){ 0.0f, 2.0f, 4.0f };
@@ -62,6 +64,8 @@ int game3d()
       if (maze[i][j] == 'S')
       {
         camera.position = (Vector3){(float)i * MAZE_SCALE, 2.0f, (float)j * MAZE_SCALE};
+        previousX = camera.position.x;
+        previousZ = camera.position.z;
       }
     }
     fgetc(mazeDataSp); // disregard newline
@@ -106,11 +110,18 @@ int game3d()
       }
     }
 
-    EndMode3D();
-
 		simpleX = (int)((camera.position.x + (MAZE_SCALE / 2.0f)) / MAZE_SCALE);
     simpleZ = (int)((camera.position.z + (MAZE_SCALE / 2.0f)) / MAZE_SCALE);
-    if (maze[simpleX][simpleZ] == 'E')
+
+		if (maze[simpleX][simpleZ] == '#')
+		{
+			camera.position.x = previousX;
+			camera.position.z = previousZ;
+		}
+
+    EndMode3D();
+
+		if (maze[simpleX][simpleZ] == 'E')
 		{
 			DrawText("YOU WIN!", (SCREEN_WIDTH - MeasureText("YOU WIN!", 24)) / 2, (SCREEN_HEIGHT - 24) / 2, 24, RED);
 		}
@@ -125,6 +136,8 @@ int game3d()
       DrawText(TextFormat("X: %f", camera.position.x), 10, 10, 16, RED);
       DrawText(TextFormat("Y: %f", camera.position.y), 10, 30, 16, RED);
       DrawText(TextFormat("Z: %f", camera.position.z), 10, 50, 16, RED);
+      DrawText(TextFormat("previousX: %f", previousX), 10, 130, 16, RED);
+      DrawText(TextFormat("previousZ: %f", previousZ), 10, 150, 16, RED);
 
 			if (maze[simpleX][simpleZ] == '#')
       {
@@ -146,6 +159,9 @@ int game3d()
 			DrawText(TextFormat("Simple X: %d", simpleX), 10, 90, 16, RED);
       DrawText(TextFormat("Simple Z: %d", simpleZ), 10, 110, 16, RED);
     }
+
+		previousX = camera.position.x;
+		previousZ = camera.position.z;
 
 		EndDrawing();
   }
