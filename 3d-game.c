@@ -110,6 +110,22 @@ int game3d()
       }
     }
 
+		for (int i = 0; i < mazeWidth; i++)
+		{
+			DrawCube((Vector3){(float)i * MAZE_SCALE, 0.0f, (float)mazeHeight * MAZE_SCALE}, MAZE_SCALE, MAZE_SCALE * 3, MAZE_SCALE, DARKGRAY);
+			DrawCubeWires((Vector3){(float)i * MAZE_SCALE, 0.0f, (float)mazeHeight * MAZE_SCALE}, MAZE_SCALE, MAZE_SCALE * 3, MAZE_SCALE, BLACK);
+			DrawCube((Vector3){(float)i * MAZE_SCALE, 0.0f, -1.0f * MAZE_SCALE}, MAZE_SCALE, MAZE_SCALE * 3, MAZE_SCALE, DARKGRAY);
+			DrawCubeWires((Vector3){(float)i * MAZE_SCALE, 0.0f, -1.0f * MAZE_SCALE}, MAZE_SCALE, MAZE_SCALE * 3, MAZE_SCALE, BLACK);
+		}
+
+		for (int j = 0; j < mazeHeight; j++)
+		{
+			DrawCube((Vector3){(float)mazeWidth * MAZE_SCALE, 0.0f, (float)j * MAZE_SCALE}, MAZE_SCALE, MAZE_SCALE * 3, MAZE_SCALE, DARKGRAY);
+			DrawCubeWires((Vector3){(float)mazeWidth * MAZE_SCALE, 0.0f, (float)j * MAZE_SCALE}, MAZE_SCALE, MAZE_SCALE * 3, MAZE_SCALE, BLACK);
+			DrawCube((Vector3){-1.0f * MAZE_SCALE, 0.0f, (float)j * MAZE_SCALE}, MAZE_SCALE, MAZE_SCALE * 3, MAZE_SCALE, DARKGRAY);
+			DrawCubeWires((Vector3){-1.0f * MAZE_SCALE, 0.0f, (float)j * MAZE_SCALE}, MAZE_SCALE, MAZE_SCALE * 3, MAZE_SCALE, BLACK);
+		}
+
 		simpleX = (int)((camera.position.x + (MAZE_SCALE / 2.0f)) / MAZE_SCALE);
     simpleZ = (int)((camera.position.z + (MAZE_SCALE / 2.0f)) / MAZE_SCALE);
 
